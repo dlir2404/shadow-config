@@ -1,4 +1,4 @@
-# Upstream: youtube-pro/override-response.js
+# Upstream: youtube-premium/override-response.js
 
 This file is a **pinned, vendored copy** of a third-party script. It is not linked to upstream, so nothing upstream
 changes can affect this repo.

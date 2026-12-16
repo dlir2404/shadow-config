@@ -8,7 +8,7 @@ cd "$ROOT"
 RAW_PREFIX="https://raw.githubusercontent.com/dlir2404/shadow-config/main/"
 HOMEPAGE="https://github.com/dlir2404/shadow-config"
 # Vendored third-party scripts: may contain network code, but are locked by SHA-256 in UPSTREAM.md
-VENDORED=("scripts/youtube-pro/override-response.js")
+VENDORED=("scripts/youtube-premium/override-response.js" "scripts/spotify-premium/override-response.js")
 
 fail=0
 err() { echo "FAIL: $*"; fail=1; }

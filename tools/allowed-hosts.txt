@@ -9,8 +9,12 @@ api.revenuecat.com
 # picsart-pro
 api.picsart.com
 
-# youtube-pro
+# youtube-premium
 *.googlevideo.com
 www.youtube.com
 s.youtube.com
 youtubei.googleapis.com
+
+# spotify-premium
+spclient.wg.spotify.com
+*spclient.spotify.com
