@@ -21,14 +21,14 @@ Only want a single app (e.g. for debugging)? Import its module instead of `all.m
 | Picsart | Picsart Pro |
 | Spotify | Partial Premium: no ads, on-demand playback ("Very high" quality not available) |
 | YouTube | YouTube Premium: ad blocking, background play, hides Shorts/upload |
-| Meitu AdBlock | Blocks Meitu's (美图秀秀) ad networks: Pangle, Moloco, Meitu/Starii ads. No MITM; rules apply to every app |
+| AdBlock | Blocks ads in every app, no MITM: our own rules (Meitu ad networks, Mintegral, Unity, ironSource, …) + the pinned [Johnshall](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever) `sr_ad_only` list |
 
 ```
 https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/locket-gold.module
 https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/picsart-pro.module
 https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/spotify-premium.module
 https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/youtube-premium.module
-https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/meitu-adblock.module
+https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/adblock.module
 ```
 
 ## Safety
@@ -38,6 +38,9 @@ https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/meitu-adbl
   [app2smile/rules](https://github.com/app2smile/rules), but are **pinned, vendored copies** locked by SHA-256. See
   [youtube-premium/UPSTREAM.md](scripts/youtube-premium/UPSTREAM.md) and
   [spotify-premium/UPSTREAM.md](scripts/spotify-premium/UPSTREAM.md).
+- The ad-block rules are our own [custom.list](rules/adblock/custom.list) plus a **pinned copy** of the Johnshall
+  `sr_ad_only` list (see [rules/adblock/UPSTREAM.md](rules/adblock/UPSTREAM.md)), never a remote rule-set. Every
+  rule in every module is a REJECT rule: modules can block traffic, never route it.
 - Only hosts listed in [tools/allowed-hosts.txt](tools/allowed-hosts.txt) can be MITM'd. CI runs `tools/audit.sh` on
   every push to block foreign URLs, unapproved hosts, scripts making network calls, and tampered vendored files.
 
@@ -49,6 +52,8 @@ Hosts currently MITM'd: `api.revenuecat.com`, `api.picsart.com`, `spclient.wg.sp
 ```sh
 tools/build.sh   # generate all.module from modules/*.module
 tools/audit.sh   # safety checks, must PASS before pushing
+tools/update-adblock.sh            # rebuild modules/adblock.module after editing rules/adblock/custom.list
+tools/update-adblock.sh --latest   # pull the newest Johnshall ad-block list
 git config core.hooksPath .githooks   # once per clone: audit after every merge, block push on FAIL
 ```
 

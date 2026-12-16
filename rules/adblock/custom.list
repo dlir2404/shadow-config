@@ -1,0 +1,37 @@
+# OUR OWN ad-block rules. tools/update-adblock.sh copies this file verbatim into modules/adblock.module, above the
+# pinned Johnshall list, and never modifies it: upstream updates can't remove anything written here.
+# Edit this file, then run: tools/update-adblock.sh && tools/audit.sh
+#
+# Rules apply to every app. Only REJECT rules (the audit enforces it), and only ad-serving domains: never a domain an
+# app needs to work (e.g. not tiktokcdn.com / byteoversea.com / ibytedtos.com, which TikTok itself uses).
+
+# ---- Meitu (美图秀秀): ad networks seen in its traffic (Shadowrocket log, 2026-12-16) ----
+# Pangle (ByteDance): ad requests, SDK assets, video ads
+DOMAIN-SUFFIX,pangle.io,REJECT
+DOMAIN-SUFFIX,pglstatp.com,REJECT
+DOMAIN,analytics.oceanengine.com,REJECT
+DOMAIN,v16-ad.byteoversea.com,REJECT
+# Moloco
+DOMAIN-SUFFIX,dsp-api.moloco.com,REJECT
+DOMAIN-SUFFIX,adsmoloco.com,REJECT
+# Meitu's own ads: in-app ad UI (both listed by public ad-block lists), Starii ad exchange (not in any list yet,
+# blocked by its name; drop it if Meitu misbehaves)
+DOMAIN,adui.tg.meitu.com,REJECT
+DOMAIN,rabbit.tg.meitu.com,REJECT
+DOMAIN,sealadx.starii.com,REJECT
+# Other ad networks seen in Meitu's traffic
+DOMAIN-SUFFIX,advlion.com,REJECT
+DOMAIN-SUFFIX,zmaticoo.com,REJECT
+DOMAIN-SUFFIX,inmobicdn.net,REJECT
+# ---- Common mediation ad networks (same waterfall as Pangle / AppLovin / ironSource) that the Johnshall
+# sr_ad_only list doesn't cover. Ad-serving domains only: not unity3d.com, not facebook.com, not Bigo (Bigo Live / Likee)
+DOMAIN-SUFFIX,mintegral.net,REJECT
+DOMAIN-SUFFIX,mtgglobals.com,REJECT
+DOMAIN-SUFFIX,unityads.unity3d.com,REJECT
+DOMAIN-SUFFIX,ironsrc.mobi,REJECT
+DOMAIN-SUFFIX,liftoff.io,REJECT
+DOMAIN-SUFFIX,liftoff-creatives.io,REJECT
+DOMAIN,an.facebook.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,startappservice.com,REJECT
+DOMAIN-SUFFIX,pubmatic.com,REJECT

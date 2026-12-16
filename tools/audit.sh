@@ -88,6 +88,25 @@ done
 remote=$(grep -HniE '^(RULE-SET|DOMAIN-SET)|policy-path|#!include|external' "${modules[@]}" || true)
 if [[ -n "$remote" ]]; then err "remote reference found:"; echo "$remote" | sed 's/^/      /'; else ok "no remote rule-set/include"; fi
 
+# 4b. Every [Rule] in a module must REJECT: modules may block traffic, never route it (no DIRECT / PROXY / policy)
+nonreject=$(awk '
+  /^\[.*\][[:space:]]*$/ { sec = $0; next }
+  sec ~ /^\[Rule\]/ && !/^[[:space:]]*(#|$)/ && toupper($0) !~ /,REJECT(-[A-Z0-9]+)?(,NO-RESOLVE)?[[:space:]]*$/ { print FILENAME ":" FNR ": " $0 }
+' modules/*.module | head -10)
+if [[ -n "$nonreject" ]]; then err "[Rule] that does not REJECT:"; echo "$nonreject" | sed 's/^/      /'; else ok "every [Rule] is a REJECT rule"; fi
+
+# 4c. adblock.module is generated: its custom part must equal rules/adblock/custom.list, and its upstream part must
+#     match the SHA-256 pinned in rules/adblock/UPSTREAM.md (so nobody edits the module by hand, or loses custom rules)
+if [[ -f modules/adblock.module ]]; then
+  ab=0
+  custom_part=$(awk '/^# ===== END custom/{f=0} f; /^# ===== BEGIN custom/{f=1}' modules/adblock.module)
+  [[ "$custom_part" == "$(cat rules/adblock/custom.list)" ]] || { err "modules/adblock.module is out of sync with rules/adblock/custom.list. Run: tools/update-adblock.sh"; ab=1; }
+  want=$(grep -oE '[0-9a-f]{64}' rules/adblock/UPSTREAM.md 2>/dev/null | head -1)
+  got=$(awk '/^# ===== END upstream/{f=0} f; /^# ===== BEGIN upstream/{f=1}' modules/adblock.module | shasum -a 256 | cut -d' ' -f1)
+  [[ -n "$want" && "$got" == "$want" ]] || { err "upstream part of modules/adblock.module does not match rules/adblock/UPSTREAM.md (sha256 $got). Update only via tools/update-adblock.sh"; ab=1; }
+  [[ $ab == 0 ]] && ok "adblock.module matches custom.list and the pinned upstream"
+fi
+
 # 5. Own scripts must not make network calls
 is_vendored() { local f; for f in "${VENDORED[@]}"; do [[ "$1" == "$f" ]] && return 0; done; return 1; }
 net=0
