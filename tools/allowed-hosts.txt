@@ -1,0 +1,16 @@
+# Hosts allowed to be MITM'd. tools/audit.sh fails if any module MITMs a host not listed here.
+# Adding a host is a deliberate decision: note which app needs it, and why.
+# NEVER add hosts of banks, e-wallets, social networks, email, Apple ID / iCloud.
+# (Hosts starting with "-" are MITM exclusions and don't need to be listed.)
+
+# locket-gold: RevenueCat, shared by many subscription apps
+api.revenuecat.com
+
+# picsart-pro
+api.picsart.com
+
+# youtube-pro
+*.googlevideo.com
+www.youtube.com
+s.youtube.com
+youtubei.googleapis.com
