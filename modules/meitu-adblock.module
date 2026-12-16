@@ -1,0 +1,26 @@
+#!name = Meitu AdBlock
+#!desc = Blocks the ad networks used by Meitu (美图秀秀): Pangle, Moloco, Meitu/Starii ads. No MITM needed. Rules apply to every app.
+#!author = dlir2404
+#!homepage = https://github.com/dlir2404/shadow-config
+
+[Rule]
+# Ad networks seen in Meitu's traffic that weren't blocked yet. These rules apply to every app, so only
+# ad-only domains are listed (not tiktokcdn.com / byteoversea.com / ibytedtos.com, which TikTok itself uses).
+# Pangle (ByteDance): ad requests, SDK assets, video ads
+DOMAIN-SUFFIX,pangle.io,REJECT
+DOMAIN-SUFFIX,pglstatp.com,REJECT
+DOMAIN,analytics.oceanengine.com,REJECT
+DOMAIN,v16-ad.byteoversea.com,REJECT
+# Moloco
+DOMAIN-SUFFIX,dsp-api.moloco.com,REJECT
+DOMAIN-SUFFIX,adsmoloco.com,REJECT
+# Meitu's own ads: in-app ad UI (both listed by public ad-block lists), Starii ad exchange (not in any list yet,
+# blocked by its name; drop it if Meitu misbehaves)
+DOMAIN,adui.tg.meitu.com,REJECT
+DOMAIN,rabbit.tg.meitu.com,REJECT
+DOMAIN,sealadx.starii.com,REJECT
+# Others
+DOMAIN-SUFFIX,advlion.com,REJECT
+DOMAIN-SUFFIX,zmaticoo.com,REJECT
+DOMAIN-SUFFIX,inmobicdn.net,REJECT
+

@@ -37,6 +37,7 @@ Current apps:
 | picsart-pro | `api.picsart.com` | `override-response.js` (**type=http-request**) | Never hits the server; returns a fake response with a `pro` subscription directly |
 | spotify-premium | `spclient.wg.spotify.com`, `*spclient.spotify.com` | `rewrite-request.js` (own, request), `override-response.js` (vendored, app2smile/rules) | `[Header Rewrite]` drops `if-none-match` on `customize` so no 304; request script rewrites `platform=iphone`→`ipad` on artist/album pages; response script decodes protobuf of `bootstrap` / `customize` and sets premium `accountAttributes`. Partial premium only |
 | youtube-premium | `*.googlevideo.com`, `www/s.youtube.com`, `youtubei.googleapis.com` | `override-response.js` (vendored, Maasea/sgmodule) | Decodes/encodes protobuf (`binary-body-mode=1`); plus `[Rule]` blocking QUIC/UDP, `[URL Rewrite]` blocking ad endpoints, and `[Map Local]` returning empty `initplayback...&oad` |
+| meitu-adblock | none | none | `[Rule]` only: REJECTs the ad networks seen in Meitu's traffic (Pangle, Moloco, Starii ADX, `adui`/`rabbit.tg.meitu.com`…). Exact ad hosts only, never Meitu API hosts; these rules apply to every app |
 
 Note: `api.revenuecat.com` is shared by many apps, so the Locket script also affects other RevenueCat apps.
 

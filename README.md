@@ -21,12 +21,14 @@ Only want a single app (e.g. for debugging)? Import its module instead of `all.m
 | Picsart | Picsart Pro |
 | Spotify | Partial Premium: no ads, on-demand playback ("Very high" quality not available) |
 | YouTube | YouTube Premium: ad blocking, background play, hides Shorts/upload |
+| Meitu AdBlock | Blocks Meitu's (美图秀秀) ad networks: Pangle, Moloco, Meitu/Starii ads. No MITM; rules apply to every app |
 
 ```
 https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/locket-gold.module
 https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/picsart-pro.module
 https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/spotify-premium.module
 https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/youtube-premium.module
+https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/meitu-adblock.module
 ```
 
 ## Safety
