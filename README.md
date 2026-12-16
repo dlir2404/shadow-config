@@ -15,13 +15,17 @@ Certificate Trust Settings.
 
 Only want a single app (e.g. for debugging)? Import its module instead of `all.module`:
 
-| App | Module link | What it does |
-|---|---|---|
-| Locket | `.../main/modules/locket-gold.module` | Locket Gold (via RevenueCat) |
-| Picsart | `.../main/modules/picsart-pro.module` | Picsart Pro |
-| YouTube | `.../main/modules/youtube-pro.module` | Ad blocking, background play, hides Shorts/upload |
+| App | What it does |
+|---|---|
+| Locket | Locket Gold (via RevenueCat) |
+| Picsart | Picsart Pro |
+| YouTube | Ad blocking, background play, hides Shorts/upload |
 
-(`...` = `https://raw.githubusercontent.com/dlir2404/shadow-config`)
+```
+https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/locket-gold.module
+https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/picsart-pro.module
+https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/youtube-pro.module
+```
 
 ## Safety
 
