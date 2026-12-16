@@ -45,7 +45,12 @@ Likewise `api-sub.meitu.com` is shared by Meitu apps, so the Wink script also af
 ## Conventions
 
 - kebab-case file names. Each app: `modules/<app>.module` + `scripts/<app>/` (same `<app>`, e.g. `locket-gold`).
-- Script URLs are always `https://raw.githubusercontent.com/dlir2404/shadow-config/main/scripts/<app>/<file>.js`.
+- Script URLs are always `https://raw.githubusercontent.com/dlir2404/shadow-config/main/scripts/<app>/<file>.js` on `main`.
+  - **Test branches:** to try a module on the phone before merging, a branch may temporarily point its module's
+    `script-path` at itself (`.../shadow-config/<branch>/scripts/...`) in a separate commit, then import
+    `.../shadow-config/<branch>/modules/<app>.module`. `tools/audit.sh` allows only the current branch's name and
+    prints a WARN; on `main` and in PRs into `main` it FAILs until the URLs point back at `main`. Revert that commit
+    before merging.
 - `[MITM]` always uses `hostname = %APPEND% ...` so modules don't overwrite each other's hostnames.
 - Module header: `#!name`, `#!desc`, `#!author = dlir2404`, `#!homepage`.
 - Script files are named `<verb>-<target>.js`: `override-response.js`, `remove-header.js`, `rewrite-request.js`.
@@ -101,7 +106,7 @@ The user will typically report "app X lost Pro" / "YouTube shows ads again". Che
 
 ## Never
 
-- Point URLs outside this repo, or use remote `RULE-SET` / `#!include`.
+- Point URLs outside this repo (or at a branch other than `main`, except on a test branch as above), or use remote `RULE-SET` / `#!include`.
 - Edit the contents of a vendored file (only replace it whole via the update procedure).
 - Edit `all.module` by hand.
 - Add sensitive hosts to the allowlist. Loosen `tools/audit.sh` to let a change through.

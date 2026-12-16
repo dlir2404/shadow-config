@@ -5,24 +5,54 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-RAW_PREFIX="https://raw.githubusercontent.com/dlir2404/shadow-config/main/"
+REPO_RAW="https://raw.githubusercontent.com/dlir2404/shadow-config/"
+MAIN_PREFIX="${REPO_RAW}main/"
 HOMEPAGE="https://github.com/dlir2404/shadow-config"
 # Vendored third-party scripts: may contain network code, but are locked by SHA-256 in UPSTREAM.md
 VENDORED=("scripts/youtube-premium/override-response.js" "scripts/spotify-premium/override-response.js")
 
 fail=0
-err() { echo "FAIL: $*"; fail=1; }
-ok()  { echo "ok:   $*"; }
+err()  { echo "FAIL: $*"; fail=1; }
+ok()   { echo "ok:   $*"; }
+warn() { echo "WARN: $*"; }
+
+# Which branch may script URLs point at, besides main?
+# A test branch may point its own modules at itself (.../shadow-config/<branch>/...) so they can be tried on the phone
+# before merging. On main, and in any pull request into main, every URL must point at main.
+#   - pull request: the target branch (GITHUB_BASE_REF)
+#   - push in CI:   the pushed branch (GITHUB_REF_NAME)
+#   - locally:      the checked-out branch
+if [[ -n "${GITHUB_BASE_REF:-}" ]]; then ref="$GITHUB_BASE_REF"
+else ref="${GITHUB_REF_NAME:-$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)}"; fi
+[[ -z "$ref" || "$ref" == "HEAD" ]] && ref="main"
+BRANCH_PREFIX="${REPO_RAW}${ref}/"
+[[ "$ref" == "main" ]] && echo "mode: main (every URL must point at main)" || echo "mode: test branch '$ref' (URLs may point at main or '$ref')"
+
+# Strip the allowed raw prefix: https://raw.githubusercontent.com/.../<ref>/scripts/x.js -> scripts/x.js
+repo_path() { local u="$1"; u="${u#"$BRANCH_PREFIX"}"; echo "${u#"$MAIN_PREFIX"}"; }
 
 modules=(modules/*.module all.module)
 
 # 1. Every URL in a module must point into this repo (regex patterns use "https:\/\/" so they don't match)
-bad_urls=$(grep -HnoE 'https?://[^ ,"]+' "${modules[@]}" | grep -vF "$RAW_PREFIX" | grep -vE ":${HOMEPAGE}\$" || true)
-if [[ -n "$bad_urls" ]]; then err "URL points outside this repo:"; echo "$bad_urls" | sed 's/^/      /'; else ok "all URLs point into this repo"; fi
+bad_urls=$(grep -HnoE 'https?://[^ ,"]+' "${modules[@]}" | grep -vF -e "$MAIN_PREFIX" -e "$BRANCH_PREFIX" | grep -vE ":${HOMEPAGE}\$" || true)
+if [[ -n "$bad_urls" ]]; then
+  if [[ $ref == main ]]; then err "URL points outside this repo, or at a test branch instead of main:"
+  else err "URL points outside this repo, or at a branch other than main / $ref:"; fi; echo "$bad_urls" | sed 's/^/      /'
+else ok "all URLs point into this repo"; fi
+
+# 1b. On a test branch, list URLs that still point at the branch: they must point back at main before merging
+if [[ "$ref" != "main" ]]; then
+  test_urls=$(grep -HnoF "$BRANCH_PREFIX" modules/*.module | sort -u || true)
+  if [[ -n "$test_urls" ]]; then
+    warn "these modules point at branch '$ref', point them back at main before merging (a PR into main will FAIL):"
+    echo "$test_urls" | sed 's/^/      /'
+  fi
+fi
 
 # 2. Every script-path must exist in the repo
 missing=0
-for p in $(grep -hoE 'script-path=[^, ]+' "${modules[@]}" | sed "s#script-path=##; s#^${RAW_PREFIX}##" | sort -u); do
+for u in $(grep -hoE 'script-path=[^, ]+' "${modules[@]}" | sed 's#script-path=##' | sort -u); do
+  p=$(repo_path "$u")
   [[ -f "$p" ]] || { err "script-path does not exist: $p"; missing=1; }
 done
 [[ $missing == 0 ]] && ok "every script-path has a file"
@@ -33,7 +63,7 @@ for m in "${modules[@]}"; do
   app=$(basename "$m" .module)
   while IFS= read -r line; do
     label=${line%% =*}
-    path=$(grep -oE 'script-path=[^, ]+' <<<"$line" | sed "s#script-path=##; s#^${RAW_PREFIX}##")
+    path=$(repo_path "$(grep -oE 'script-path=[^, ]+' <<<"$line" | sed 's#script-path=##')")
     file=$(basename "$path" .js)
     if [[ ! "$label" =~ ^[a-z]+\.[a-z]+(-[a-z]+)*$ || "${label#*.}" != "$file" ]]; then
       err "$m: label '$label' should be '<short app name>.$file'"; naming=1
