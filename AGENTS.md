@@ -37,7 +37,7 @@ Current apps:
 | picsart-pro | `api.picsart.com` | `override-response.js` (**type=http-request**) | Never hits the server; returns a fake response with a `pro` subscription directly |
 | spotify-premium | `spclient.wg.spotify.com`, `*spclient.spotify.com` | `rewrite-request.js` (own, request), `override-response.js` (vendored, app2smile/rules) | `[Header Rewrite]` drops `if-none-match` on `customize` so no 304; request script rewrites `platform=iphone`→`ipad` on artist/album pages; response script decodes protobuf of `bootstrap` / `customize` and sets premium `accountAttributes`. Partial premium only |
 | youtube-premium | `*.googlevideo.com`, `www/s.youtube.com`, `youtubei.googleapis.com` | `override-response.js` (vendored, Maasea/sgmodule) | Decodes/encodes protobuf (`binary-body-mode=1`); plus `[Rule]` blocking QUIC/UDP, `[URL Rewrite]` blocking ad endpoints, and `[Map Local]` returning empty `initplayback...&oad` |
-| meitu-vip | `api.xiuxiu.meitu.com`, `h5.xiuxiu.meitu.com` | `override-response.js` (response) | Merges VIP fields (`vip_type`, `is_valid_user`, `valid_time` 2099) into object `data` of `vip` / `user` endpoints, keeping the other fields. Client-side only. `[Rule]` REJECTs ad networks seen in its traffic (Pangle, Moloco, Starii ADX, `adui`/`rabbit.tg.meitu.com`…; exact hosts only, never Meitu API hosts); these apply to every app |
+| meitu-vip | `api.xiuxiu.meitu.com`, `h5.xiuxiu.meitu.com` | `override-response.js` (response) | Merges VIP fields (`vip_type`, `is_valid_user`, `valid_time` 2099) into object `data` of `vip` / `user` endpoints, keeping the other fields. Client-side only. |
 
 Note: `api.revenuecat.com` is shared by many apps, so the Locket script also affects other RevenueCat apps.
 

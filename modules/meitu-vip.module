@@ -1,28 +1,7 @@
 #!name = Meitu VIP
-#!desc = Unlocks Meitu (美图秀秀) VIP and blocks its ad networks. MITM: api.xiuxiu.meitu.com, h5.xiuxiu.meitu.com
+#!desc = Unlocks Meitu (美图秀秀) VIP. MITM: api.xiuxiu.meitu.com, h5.xiuxiu.meitu.com
 #!author = dlir2404
 #!homepage = https://github.com/dlir2404/shadow-config
-
-[Rule]
-# Ad networks seen in Meitu's traffic that weren't blocked yet. These rules apply to every app, so only
-# ad-only domains are listed (not tiktokcdn.com / byteoversea.com / ibytedtos.com, which TikTok itself uses).
-# Pangle (ByteDance): ad requests, SDK assets, video ads
-DOMAIN-SUFFIX,pangle.io,REJECT
-DOMAIN-SUFFIX,pglstatp.com,REJECT
-DOMAIN,analytics.oceanengine.com,REJECT
-DOMAIN,v16-ad.byteoversea.com,REJECT
-# Moloco
-DOMAIN-SUFFIX,dsp-api.moloco.com,REJECT
-DOMAIN-SUFFIX,adsmoloco.com,REJECT
-# Meitu's own ads: in-app ad UI (both listed by public ad-block lists), Starii ad exchange (not in any list yet,
-# blocked by its name; drop it if Meitu misbehaves)
-DOMAIN,adui.tg.meitu.com,REJECT
-DOMAIN,rabbit.tg.meitu.com,REJECT
-DOMAIN,sealadx.starii.com,REJECT
-# Others
-DOMAIN-SUFFIX,advlion.com,REJECT
-DOMAIN-SUFFIX,zmaticoo.com,REJECT
-DOMAIN-SUFFIX,inmobicdn.net,REJECT
 
 [Script]
 meitu.override-response = type=http-response,pattern=^https:\/\/(api|h5)\.xiuxiu\.meitu\.com\/v\d\/(vip|h\d\/vip|user)\/,requires-body=true,timeout=60,script-path=https://raw.githubusercontent.com/dlir2404/shadow-config/meitu-vip/scripts/meitu-vip/override-response.js
