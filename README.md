@@ -21,7 +21,7 @@ Only want a single app (e.g. for debugging)? Import its module instead of `all.m
 | Picsart | Picsart Pro |
 | Spotify | Partial Premium: no ads, on-demand playback ("Very high" quality not available) |
 | YouTube | YouTube Premium: ad blocking, background play, hides Shorts/upload |
-| Meitu | Meitu (美图秀秀) VIP (client-side; server-side AI features may still be locked) |
+| Meitu | Meitu (美图秀秀) VIP (client-side; server-side AI features may still be locked), blocks its ad networks (Pangle, Moloco, Meitu/Starii ads) |
 
 ```
 https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/locket-gold.module
