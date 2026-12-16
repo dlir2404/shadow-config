@@ -20,22 +20,16 @@ const VIP_FIELDS = {
   home_btn_prompt: "已解锁", // "unlocked"
 };
 
-// Debug: logs the path and the field NAMES of `data` (never values, so no tokens or ids end up in the log).
-const path = ($request.url || "").replace(/^https?:\/\/[^/]+/, "").split("?")[0];
-const log = (msg) => console.log("meitu.override-response " + path + ": " + msg);
-
 try {
   const obj = JSON.parse($response.body);
   const data = obj && obj.data;
   if (data && typeof data === "object" && !Array.isArray(data)) {
-    log("modified, data keys = " + Object.keys(data).join(","));
     Object.assign(data, VIP_FIELDS);
     $done({ body: JSON.stringify(obj) });
   } else {
-    log("skipped, data is " + (Array.isArray(data) ? "a list" : typeof data));
     $done({});
   }
 } catch (e) {
-  log("left unchanged (" + e + ")");
+  console.log("meitu.override-response: left unchanged (" + e + ")");
   $done({});
 }
