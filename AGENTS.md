@@ -37,6 +37,7 @@ Current apps:
 | picsart-pro | `api.picsart.com` | `override-response.js` (**type=http-request**) | Never hits the server; returns a fake response with a `pro` subscription directly |
 | spotify-premium | `spclient.wg.spotify.com`, `*spclient.spotify.com` | `rewrite-request.js` (own, request), `override-response.js` (vendored, app2smile/rules) | `[Header Rewrite]` drops `if-none-match` on `customize` so no 304; request script rewrites `platform=iphone`→`ipad` on artist/album pages; response script decodes protobuf of `bootstrap` / `customize` and sets premium `accountAttributes`. Partial premium only |
 | youtube-premium | `*.googlevideo.com`, `www/s.youtube.com`, `youtubei.googleapis.com` | `override-response.js` (vendored, Maasea/sgmodule) | Decodes/encodes protobuf (`binary-body-mode=1`); plus `[Rule]` blocking QUIC/UDP, `[URL Rewrite]` blocking ad endpoints, and `[Map Local]` returning empty `initplayback...&oad` |
+| beautyplus-pro | `api.mr.pixocial.com`, `newbeee-api.beautyplus.com` | `override-response.js` (response) | Sets `vip_expires_date` (2099) on `manual_unlock` and a large `points`/`balance` on `asset/balance`, keeping the real response otherwise |
 
 Note: `api.revenuecat.com` is shared by many apps, so the Locket script also affects other RevenueCat apps.
 
@@ -54,7 +55,7 @@ Note: `api.revenuecat.com` is shared by many apps, so the Locket script also aff
 - Script files are named `<verb>-<target>.js`: `override-response.js`, `remove-header.js`, `rewrite-request.js`.
 - Script labels in `[Script]` are `<short app name>.<script file name without .js>`, e.g.
   `locket.override-response = ...script-path=.../scripts/locket-gold/override-response.js`. The short name is one
-  lowercase word (`locket`, `picsart`, `spotify`, `youtube`). The label is only what Shadowrocket shows in its UI/logs.
+  lowercase word (`locket`, `picsart`, `spotify`, `youtube`, `beautyplus`). The label is only what Shadowrocket shows in its UI/logs.
 - Own scripts **must not** make network calls (`$httpClient`, `$task.fetch`, `fetch(`) or use `eval`/`new Function`. The audit blocks this.
 - Scripts only use Shadowrocket APIs: `$request`, `$response`, `$done(...)`, `$argument`, `$persistentStore`, `console.log`.
   - Request script: `$done({ headers })`, `$done({ url, headers, body })`, or a fake response `$done({ response: { status, headers, body } })`.

@@ -18,3 +18,7 @@ youtubei.googleapis.com
 # spotify-premium
 spclient.wg.spotify.com
 *spclient.spotify.com
+
+# beautyplus-pro: BeautyPlus (Pixocial) premium unlock + points balance
+api.mr.pixocial.com
+newbeee-api.beautyplus.com
