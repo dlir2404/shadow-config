@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Runs tools/audit.sh after every local merge / pull, so a merge that breaks the rules (e.g. a test branch whose
+# modules still point at itself, merged into main) is caught right away. A post-merge hook can't undo the merge:
+# it only warns. pre-push is what blocks the push.
+cd "$(git rev-parse --show-toplevel)" || exit 0
+if ! tools/audit.sh; then
+  echo
+  echo "!!! post-merge: AUDIT FAILED on '$(git rev-parse --abbrev-ref HEAD)'. Fix it before pushing (pre-push will block)."
+  echo "!!! A test branch's TEMP commit pointing at itself? Revert it, then run tools/build.sh && tools/audit.sh."
+fi
+exit 0

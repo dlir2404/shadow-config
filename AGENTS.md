@@ -68,6 +68,9 @@ tools/build.sh    # required after editing any modules/*.module
 tools/audit.sh    # must print "AUDIT PASSED" before committing
 ```
 
+Git hooks in `.githooks/` run the audit automatically: `post-merge` after every local merge/pull (warns), `pre-push`
+before every push (blocks on FAIL). Enable once per clone: `git config core.hooksPath .githooks`.
+
 ### Adding an app
 
 1. Create `scripts/<app>/override-response.js` (and other scripts if needed).

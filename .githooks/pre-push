@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Blocks a push if tools/audit.sh fails for the branch being pushed. The audit reads the working tree, so it only
+# runs for the checked-out branch; pushing another branch is skipped with a note (CI still audits it).
+# Bypass (don't, unless you know why): git push --no-verify
+cd "$(git rev-parse --show-toplevel)" || exit 1
+current=$(git symbolic-ref -q --short HEAD || true)
+status=0
+while read -r local_ref _ remote_ref _; do
+  [[ "$local_ref" == "(delete)" || "$remote_ref" != refs/heads/* ]] && continue
+  branch="${remote_ref#refs/heads/}"
+  if [[ "refs/heads/$current" != "$local_ref" ]]; then
+    echo "pre-push: '$local_ref' is not checked out, skipping local audit (CI will audit it)"
+    continue
+  fi
+  if [[ -n "$(git status --porcelain)" ]]; then
+    echo "pre-push: note, uncommitted changes are included in this audit"
+  fi
+  echo "pre-push: auditing '$branch'"
+  GITHUB_REF_NAME="$branch" tools/audit.sh || status=1
+done
+if [[ $status != 0 ]]; then
+  echo
+  echo "!!! pre-push: AUDIT FAILED, push blocked. Fix it (tools/build.sh && tools/audit.sh) and push again."
+fi
+exit $status

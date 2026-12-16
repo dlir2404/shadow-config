@@ -47,6 +47,7 @@ Hosts currently MITM'd: `api.revenuecat.com`, `api.picsart.com`, `spclient.wg.sp
 ```sh
 tools/build.sh   # generate all.module from modules/*.module
 tools/audit.sh   # safety checks, must PASS before pushing
+git config core.hooksPath .githooks   # once per clone: audit after every merge, block push on FAIL
 ```
 
 Conventions, adding an app and debugging: see [AGENTS.md](AGENTS.md).
