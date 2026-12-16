@@ -42,11 +42,14 @@ Note: `api.revenuecat.com` is shared by many apps, so the Locket script also aff
 
 ## Conventions
 
-- kebab-case file names. Each app: `modules/<app>.module` + `scripts/<app>/`.
+- kebab-case file names. Each app: `modules/<app>.module` + `scripts/<app>/` (same `<app>`, e.g. `locket-gold`).
 - Script URLs are always `https://raw.githubusercontent.com/dlir2404/shadow-config/main/scripts/<app>/<file>.js`.
 - `[MITM]` always uses `hostname = %APPEND% ...` so modules don't overwrite each other's hostnames.
 - Module header: `#!name`, `#!desc`, `#!author = dlir2404`, `#!homepage`.
-- Script names in `[Script]` are `<app>.<action>`, e.g. `locket.override-response`.
+- Script files are named `<verb>-<target>.js`: `override-response.js`, `remove-header.js`, `rewrite-request.js`.
+- Script labels in `[Script]` are `<short app name>.<script file name without .js>`, e.g.
+  `locket.override-response = ...script-path=.../scripts/locket-gold/override-response.js`. The short name is one
+  lowercase word (`locket`, `picsart`, `spotify`, `youtube`). The label is only what Shadowrocket shows in its UI/logs.
 - Own scripts **must not** make network calls (`$httpClient`, `$task.fetch`, `fetch(`) or use `eval`/`new Function`. The audit blocks this.
 - Scripts only use Shadowrocket APIs: `$request`, `$response`, `$done(...)`, `$argument`, `$persistentStore`, `console.log`.
   - Request script: `$done({ headers })`, `$done({ url, headers, body })`, or a fake response `$done({ response: { status, headers, body } })`.

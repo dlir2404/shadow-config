@@ -27,6 +27,24 @@ for p in $(grep -hoE 'script-path=[^, ]+' "${modules[@]}" | sed "s#script-path=#
 done
 [[ $missing == 0 ]] && ok "every script-path has a file"
 
+# 2b. Naming: label "<short>.<file>" must match the script file, and per-app modules must use scripts/<app>/
+naming=0
+for m in "${modules[@]}"; do
+  app=$(basename "$m" .module)
+  while IFS= read -r line; do
+    label=${line%% =*}
+    path=$(grep -oE 'script-path=[^, ]+' <<<"$line" | sed "s#script-path=##; s#^${RAW_PREFIX}##")
+    file=$(basename "$path" .js)
+    if [[ ! "$label" =~ ^[a-z]+\.[a-z]+(-[a-z]+)*$ || "${label#*.}" != "$file" ]]; then
+      err "$m: label '$label' should be '<short app name>.$file'"; naming=1
+    fi
+    if [[ "$app" != "all" && "$path" != "scripts/$app/"* ]]; then
+      err "$m: script-path '$path' should be under scripts/$app/"; naming=1
+    fi
+  done < <(grep -E '^[^#].*script-path=' "$m")
+done
+[[ $naming == 0 ]] && ok "script labels and folders follow the naming convention"
+
 # 3. MITM hosts must be in allowed-hosts.txt
 allowed=$(grep -vE '^[[:space:]]*(#|$)' tools/allowed-hosts.txt | tr -d '[:blank:]')
 badhost=0
