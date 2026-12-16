@@ -21,12 +21,14 @@ Only want a single app (e.g. for debugging)? Import its module instead of `all.m
 | Picsart | Picsart Pro |
 | Spotify | Partial Premium: no ads, on-demand playback ("Very high" quality not available) |
 | YouTube | YouTube Premium: ad blocking, background play, hides Shorts/upload |
+| Wink | Wink VIP (client-side; server-checked AI features may still be locked) |
 
 ```
 https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/locket-gold.module
 https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/picsart-pro.module
 https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/spotify-premium.module
 https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/youtube-premium.module
+https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/wink-vip.module
 ```
 
 ## Safety
@@ -40,7 +42,7 @@ https://raw.githubusercontent.com/dlir2404/shadow-config/main/modules/youtube-pr
   every push to block foreign URLs, unapproved hosts, scripts making network calls, and tampered vendored files.
 
 Hosts currently MITM'd: `api.revenuecat.com`, `api.picsart.com`, `spclient.wg.spotify.com`, `*spclient.spotify.com`,
-`*.googlevideo.com`, `www.youtube.com`, `s.youtube.com`, `youtubei.googleapis.com`.
+`*.googlevideo.com`, `www.youtube.com`, `s.youtube.com`, `youtubei.googleapis.com`, `api-sub.meitu.com`.
 
 ## Development
 

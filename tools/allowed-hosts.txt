@@ -18,3 +18,6 @@ youtubei.googleapis.com
 # spotify-premium
 spclient.wg.spotify.com
 *spclient.spotify.com
+
+# wink-vip: Meitu subscription API, shared by other Meitu apps
+api-sub.meitu.com
