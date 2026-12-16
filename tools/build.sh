@@ -37,8 +37,9 @@ out() {
     }
     sec == "" { next }
     {
-      if (lastapp[sec] != app) { body[sec] = body[sec] "# --- " app " ---\n"; lastapp[sec] = app }
-      body[sec] = body[sec] $0 "\n"
+      # one array slot per line: appending to one big string is quadratic, too slow for the adblock list
+      if (lastapp[sec] != app) { lines[sec, ++cnt[sec]] = "# --- " app " ---"; lastapp[sec] = app }
+      lines[sec, ++cnt[sec]] = $0
     }
     END {
       print "#!name = ShadowRocket Config All (dlir2404)"
@@ -48,7 +49,8 @@ out() {
       for (i = 1; i <= nsec; i++) {
         s = order[i]
         if (s == "[MITM]") continue
-        printf "\n%s\n%s", s, body[s]
+        printf "\n%s\n", s
+        for (j = 1; j <= cnt[s]; j++) print lines[s, j]
       }
       if (nhost > 0) {
         line = hosts[1]
