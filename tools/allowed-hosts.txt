@@ -18,3 +18,7 @@ youtubei.googleapis.com
 # spotify-premium
 spclient.wg.spotify.com
 *spclient.spotify.com
+
+# meitu-vip: Meitu Xiuxiu VIP/user endpoints
+api.xiuxiu.meitu.com
+h5.xiuxiu.meitu.com
